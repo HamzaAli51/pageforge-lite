@@ -10,11 +10,11 @@ public:
     virtual ~Policy() = default;
 
     virtual void OnMiss(PageId page) {}
-    virtual void RecordAccess(PageId page) const = 0;
-    virtual PageId Evict() const = 0;
-    virtual void Remove(PageId page) const = 0;
+    virtual void RecordAccess(PageId page)  = 0;
+    virtual PageId Evict() = 0;
+    virtual void Remove(PageId page)  = 0;
 
-    virtual size_t  Size() const = 0;
+    virtual std::size_t  Size() const = 0;
 
 
 
