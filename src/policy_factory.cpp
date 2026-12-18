@@ -2,7 +2,7 @@
 #include "arc.h"
 #include "clock.h"
 
-//#include "lru.h"
+#include "lru.h"
 #include "lru2.h"
 
 
