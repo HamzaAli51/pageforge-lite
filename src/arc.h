@@ -6,13 +6,13 @@
 class ARCPolicy : public Policy
 {   
     public:
-    ARCPolicy(std::size_t frames);
-     void RecordAccess(PageId page) override;
+    ARCPolicy(std::size_t) {};
+     void RecordAccess(PageId ) override {};
      PageId Evict() override
      {
         std:: abort();
      }
-     void Remove(PageId page) override;
+     void Remove(PageId ) override {};
      std::size_t Size() const override
      {
         return 0;
