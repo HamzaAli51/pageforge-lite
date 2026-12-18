@@ -12,10 +12,10 @@ std::unique_ptr<Policy> MakePolicy(const std::string& name, std::size_t frames)
     {
         return std::make_unique<ClockPolicy>(frames);
     }
-    // else if(name == "lru")
-    // {
-    //     return std::make_unique<LRUPolicy>(frames);
-    // }
+    else if(name == "lru")
+    {
+        return std::make_unique<LRUPolicy>(frames);
+    }
     else if(name == "lru2")
     {
         return std::make_unique<LRU2Policy>(frames);
