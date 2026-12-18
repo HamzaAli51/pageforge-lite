@@ -9,7 +9,7 @@ class Policy {
 public:
     virtual ~Policy() = default;
 
-    virtual void OnMiss(PageId page) {}
+    virtual void OnMiss(PageId) {}
     virtual void RecordAccess(PageId page)  = 0;
     virtual PageId Evict() = 0;
     virtual void Remove(PageId page)  = 0;
