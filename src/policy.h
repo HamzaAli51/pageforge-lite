@@ -2,22 +2,22 @@
 #include <cstddef>
 #include <memory>
 #include <string>
-using namespace std;
+
 using PageId = long long;
 
 class Policy {
 public:
     virtual ~Policy() = default;
 
-    virtual void onMiss(PageId page) {}
-    virtual void RecordAccess(PageId page) {}
-    virtual PageId Evict() {}
-    virtual void Remove(PageId page) {}
+    virtual void OnMiss(PageId page) {}
+    virtual void RecordAccess(PageId page) const = 0;
+    virtual PageId Evict() const = 0;
+    virtual void Remove(PageId page) const = 0;
 
-    virtual size_t const Size() {}
+    virtual size_t  Size() const = 0;
 
 
 
 };
 
-unique_ptr<Policy> MakePolicy(const string& name, size_t frames);
+std::unique_ptr<Policy> MakePolicy(const std::string& name, std::size_t frames);
