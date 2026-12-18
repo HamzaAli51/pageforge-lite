@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.10)
+project(PageForgeLite CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CORE_SOURCES src/policy_factory.cpp)
+add_compile_options(-Wall -Wextra)
+
+option(ENABLE_ASAN "Build with AddressSanitizer" OFF)
+if(ENABLE_ASAN)
+  add_compile_options(-fsanitize=address -g)
+  add_link_options(-fsanitize=address)
+endif()
+
+add_executable(sim src/sim.cpp ${CORE_SOURCES})
+target_include_directories(sim PRIVATE src)
