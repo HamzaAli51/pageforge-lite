@@ -20,7 +20,7 @@ The final goal is an experiment (48 runs) and a report that recommends a policy 
 | 1 | Simulator core and LRU | Done |
 | 2 | Clock, LRU-2, ARC | In progress |
 | 3 | Extendible hash index and `index_sim` | In progress |
-| 4 | B+tree index | In progress |
+| 4 | B+tree index | Done |
 | 5 | Experiments and report | Not started |
 
 ## Build
@@ -168,7 +168,7 @@ Four members, each with their own parts and their own Git branch. Work is merged
 | Hamza Ali (M1) | Simulator core, buffer pool, LRU, experiments |
 | M2 | Clock, LRU-2, ARC |
 | M3 | Extendible hash, `index_sim` |
-| M4 | B+tree |
+| Muntaha Ahmed Ansari (M4) | B+tree |
 
 ## Rules of the project
 
