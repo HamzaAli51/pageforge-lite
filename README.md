@@ -19,18 +19,21 @@ The final goal is an experiment (48 runs) and a report that recommends a policy 
 |---|---|---|
 | 1 | Simulator core and LRU | Done |
 | 2 | Clock, LRU-2, ARC | In progress |
-| 3 | Extendible hash index and `index_sim` | In progress |
-| 4 | B+tree index | Done |
+| 3 | Extendible hash index and `index_sim` | Implemented; tests available |
+| 4 | B+tree index | In progress |
 | 5 | Experiments and report | Not started |
 
 ## Build
 
-Requirements: a C++17 compiler (g++ or clang++) and CMake 3.13 or newer.
+Requirements: a C++17 compiler (g++ or clang++) and CMake 3.14 or newer. With testing enabled, CMake uses an installed GoogleTest or fetches GoogleTest v1.18.0 if needed (which requires network access).
 
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DBUILD_TESTING=ON
 cmake --build build
+ctest --test-dir build --output-on-failure
 ```
+
+To build the programs without fetching GoogleTest, configure with `-DBUILD_TESTING=OFF`.
 
 To build with AddressSanitizer (the project is expected to run clean under it):
 
@@ -73,7 +76,15 @@ An operations file has one operation per line: `I <key>` insert, `G <key>` get, 
 
 It prints a structure line (the shape of the index), then the same buffer pool line as `sim`. With `--dump` it first prints every page access as `<page_id> <R|W>`.
 
-> `index_sim` is being built as part of Part 3.
+Example for the extendible hash:
+
+```bash
+./build/index_sim traces/idx_tiny_hash.ops hash 3 lru --dump
+```
+
+The tiny hash case should print the structure line `hash,3,4,2,2,1,30`. Its page-access lines should match `expected/idx_tiny_hash_page_accesses.txt` (after the two comment lines).
+
+Hash mode is available in this checkout. B+tree mode is enabled when M4's `src/index/bplus_tree.h` is present.
 
 ## How it works
 
@@ -127,8 +138,10 @@ src/
   lru.h clock.h lru2.h arc.h   Replacement policies
   policy_factory.cpp  Creates a policy from its name
   sim.cpp             Buffer pool simulator program
-  index/              Extendible hash and B+tree
-tests/                Tests
+  index/extendible_hash.h  Extendible hash index
+  index/bplus_tree.h      B+tree index (provided by M4)
+  index_sim.cpp       Index operation simulator program
+tests/                GoogleTest tests, including test_hash.cpp
 scripts/              Experiment scripts
 traces/               Input traces and operation files
 expected/             Expected page-access sequences for the tiny index tests
