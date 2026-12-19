@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.14)
 project(PageForgeLite CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,3 +13,31 @@ endif()
 
 add_executable(sim src/sim.cpp ${CORE_SOURCES})
 target_include_directories(sim PRIVATE src)
+
+add_executable(index_sim src/index_sim.cpp ${CORE_SOURCES})
+target_include_directories(index_sim PRIVATE src)
+
+include(CTest)
+if(BUILD_TESTING)
+  find_package(GTest CONFIG QUIET)
+  if(NOT GTest_FOUND)
+    include(FetchContent)
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    FetchContent_Declare(
+      googletest
+      GIT_REPOSITORY https://github.com/google/googletest.git
+      GIT_TAG v1.18.0
+      GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(googletest)
+  endif()
+
+  add_executable(test_hash tests/test_hash.cpp)
+  target_include_directories(test_hash PRIVATE src)
+  target_link_libraries(test_hash PRIVATE GTest::gtest_main)
+
+  include(GoogleTest)
+  gtest_discover_tests(test_hash
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+  )
+endif()
