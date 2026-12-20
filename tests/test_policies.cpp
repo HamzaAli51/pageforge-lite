@@ -10,7 +10,7 @@
 
 // Mini buffer pool following the loop in TEAM_PLAN section 2.
 struct Result { int hits = 0, misses = 0, evictions = 0; };
-static Result Run(Policy& p, size_t frames, const std::vector<PageId>& trace) {
+static Result RunPolicyTrace(Policy& p, size_t frames, const std::vector<PageId>& trace) {
     Result r; std::unordered_set<PageId> res;
     for (PageId x : trace) {
         if (res.count(x)) { ++r.hits; p.RecordAccess(x); continue; }
@@ -38,11 +38,11 @@ TEST(Lru2, SinglyTouchedPageEvictedBeforeReused) {
 TEST(Arc, ResidentNeverExceedsFrames) {
     ArcPolicy a(3);
     std::vector<PageId> t = {1,2,3,4,1,2,5,1,2,3,4,5,6,7,1,2,3};
-    Run(a, 3, t);
+    RunPolicyTrace(a, 3, t);
     EXPECT_LE(a.Size(), 3u);
 }
 TEST(Arc, GhostHitBeatsLru) {                        // loop slightly bigger than cache
-    ArcPolicy a(3); Result r = Run(a, 3, {1,2,3,1,2,3,4,1,2,3,4,1,2,3});
+    ArcPolicy a(3); Result r = RunPolicyTrace(a, 3, {1,2,3,1,2,3,4,1,2,3,4,1,2,3});
     EXPECT_GT(r.hits, 0);
 }
 

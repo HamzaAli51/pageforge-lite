@@ -32,12 +32,13 @@ if(BUILD_TESTING)
     FetchContent_MakeAvailable(googletest)
   endif()
 
-  add_executable(test_hash tests/test_hash.cpp)
-  target_include_directories(test_hash PRIVATE src)
-  target_link_libraries(test_hash PRIVATE GTest::gtest_main)
-
   include(GoogleTest)
-  gtest_discover_tests(test_hash
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-  )
+  foreach(test_name IN ITEMS test_hash test_btree test_policies)
+    add_executable(${test_name} tests/${test_name}.cpp)
+    target_include_directories(${test_name} PRIVATE src)
+    target_link_libraries(${test_name} PRIVATE GTest::gtest_main)
+    gtest_discover_tests(${test_name}
+      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    )
+  endforeach()
 endif()

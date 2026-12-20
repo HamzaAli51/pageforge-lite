@@ -18,11 +18,11 @@ std::unique_ptr<Policy> MakePolicy(const std::string& name, std::size_t frames)
     }
     else if(name == "lru2")
     {
-        return std::make_unique<LRU2Policy>(frames);
+        return std::make_unique<Lru2Policy>(frames);
     }
     else if(name == "arc")
     {
-        return std::make_unique<ARCPolicy>(frames);
+        return std::make_unique<ArcPolicy>(frames);
     }
     else
     {
